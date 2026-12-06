@@ -61,6 +61,31 @@ nav button.on{color:var(--navy);font-weight:600}
 #childAges{margin-top:8px}#childAges table{width:100%;border-collapse:collapse;font:13px -apple-system,"Segoe UI",Roboto,sans-serif}#childAges th,#childAges td{text-align:left;padding:7px 5px;border-bottom:1px solid var(--stone)}#childAges th{color:var(--mut);font-weight:600}#childAges select{padding:8px}#childAges .child-total{font-weight:700;color:var(--navy);margin:8px 0 2px;font:14px -apple-system,"Segoe UI",Roboto,sans-serif}.group-note{background:#fff3e8;color:#653b18;padding:12px;border-radius:10px;font:14px -apple-system,"Segoe UI",Roboto,sans-serif;margin-top:12px}
 .bk .cta{border:0;width:100%;font-size:16px;cursor:pointer}.bk .cta[disabled]{opacity:.45}
 .bk small{color:var(--mut);display:block;margin-top:8px;font-size:12px;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+/* Inquiry form typography and rhythm */
+.bk label{font-size:13px;font-weight:600;line-height:18px;margin:10px 0 5px}
+.bk input,.bk select{height:46px;padding:10px 12px;line-height:24px}
+.bk .g2{column-gap:12px}
+.bk small{font-size:12px;line-height:1.45;margin-top:8px}
+#childAges table{table-layout:fixed;font-size:12px;line-height:1.35}
+#childAges th,#childAges td{padding:8px 6px;vertical-align:middle;overflow-wrap:anywhere}
+#childAges th:nth-child(1),#childAges td:nth-child(1){width:18%}
+#childAges th:nth-child(2),#childAges td:nth-child(2){width:27%}
+#childAges th:nth-child(3),#childAges td:nth-child(3){width:31%}
+#childAges th:nth-child(4),#childAges td:nth-child(4){width:24%}
+#childAges select{width:100%;min-width:0;height:38px;padding:6px 4px;font-size:14px;line-height:20px}
+#childAges .child-total{font-size:13px;line-height:1.4;margin:8px 0 0}
+.group-note{font-size:14px;line-height:1.45;margin-top:10px}
+.bk .tot{line-height:1.45}
+@media(max-width:480px){
+ .bk .g2{column-gap:8px}
+ .bk input,.bk select{padding-left:10px;padding-right:10px}
+ #childAges th,#childAges td{padding:7px 4px;font-size:11px}
+ #childAges th:nth-child(1),#childAges td:nth-child(1){width:18%}
+ #childAges th:nth-child(2),#childAges td:nth-child(2){width:28%}
+ #childAges th:nth-child(3),#childAges td:nth-child(3){width:30%}
+ #childAges th:nth-child(4),#childAges td:nth-child(4){width:24%}
+ #childAges select{padding:5px 2px;font-size:13px}
+}
 </style>
 </head><body>
 <header><img src="logo.png" alt="Casa White Hotel"></header>
