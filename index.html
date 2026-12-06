@@ -55,6 +55,7 @@ nav button.on{color:var(--navy);font-weight:600}
 </style><style>
 .bk label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
 .bk input,.bk select{width:100%;padding:12px;border:1px solid var(--stone);border-radius:10px;font-size:16px;background:#fff;color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+.bk textarea{width:100%;min-height:76px;padding:10px;border:1px solid var(--stone);border-radius:10px;font:16px/1.4 -apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);resize:vertical}
 .bk .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .bk .tot{background:var(--sand);border-radius:12px;padding:12px 14px;margin-top:14px;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px}
 .bk .tot b{display:block;font-size:24px;color:var(--navy)}
@@ -79,6 +80,10 @@ nav button.on{color:var(--navy);font-weight:600}
 @media(max-width:480px){
  .bk .g2{column-gap:8px}
  .bk input,.bk select{padding-left:10px;padding-right:10px}
+ .bk input[type="date"]{height:46px;min-height:46px;padding:7px 6px;font-size:14px;min-width:0;max-width:100%;appearance:none;-webkit-appearance:none}
+ .bk input[type="date"]{width:100%;box-sizing:border-box}
+ .bk input[type="date"]::-webkit-date-and-time-value{min-height:24px;text-align:left}
+ .bk input[type="date"]::-webkit-calendar-picker-indicator{margin:0;padding:0}
  #childAges th,#childAges td{padding:7px 4px;font-size:11px}
  #childAges th:nth-child(1),#childAges td:nth-child(1){width:18%}
  #childAges th:nth-child(2),#childAges td:nth-child(2){width:28%}
@@ -129,6 +134,7 @@ nav button.on{color:var(--navy);font-weight:600}
  <label for="bv">View</label><select id="bv"><option value="0" selected>No view supplement</option><option value="1">Pool view</option></select>
  <label for="mp">Meal plan</label><select id="mp"><option value="0" selected>Bed and breakfast</option><option value="1">Half board</option></select>
  <small id="mealNote">Meal plan: Bed and breakfast.</small>
+ <label for="guestNotes">Notes</label><textarea id="guestNotes" rows="3" placeholder="Optional"></textarea>
  <div class="tot" id="bt">Select your dates to see the price.</div>
  <button class="cta" id="bs" disabled>Send inquiry on WhatsApp</button>
  <small id="priceNote">Price in USD per room, bed and breakfast, for the dates chosen. Pool view supplement (+US$50/night). Final price and availability are confirmed by our reservations team.</small>
@@ -265,7 +271,7 @@ if(!ok){t.textContent="No online price for this combination (dates outside 2027 
 t.innerHTML="<b>US$ "+(Math.round(tot*100)/100).toLocaleString("en-US")+"</b>"+names[r]+", "+n+" night"+(n>1?"s":"")+", "+adultTotal+" adult"+(adultTotal>1?"s":"")+(ages.length?", "+ages.length+" child"+(ages.length>1?"ren":"")+" (ages "+ages.join(", ")+")":"")+"<br>Children total: US$ "+(Math.round(childTotal*100)/100).toLocaleString("en-US")+" · View: US$ "+(Math.round(viewFee*100)/100).toLocaleString("en-US")+" · Meal plan: US$ "+(Math.round(mealFee*100)/100).toLocaleString("en-US")+"<br>About US$ "+(Math.round(tot/n*100)/100).toLocaleString("en-US")+" per night";b.disabled=false;return q}
 ["bi","bo","bv","mp","gn"].forEach(function(id){$(id).addEventListener("change",function(){if(id=="bi"&&$("bi").value){var d=new Date($("bi").value+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+1);$("bo").min=ds(d);if(!$("bo").value||$("bo").value<=$("bi").value)$("bo").value=ds(d)}calc()})});$("ba").addEventListener("change",function(){autoRoom();calc()});$("bc").addEventListener("change",setAges);$("br").addEventListener("change",function(){autoRoom();calc()});
 $("bs").addEventListener("click",function(){var q=calc();if(!q)return;if(!$("gn").value.trim()){$("bt").textContent="Enter the guest name before sending your inquiry.";$("gn").focus();return;}
-var childAgesText=q.ages.length===1?"age "+q.ages[0]:"ages "+q.ages.join(", "),roomText=q.r+(q.view?", Pool view":"");var m="Hello Casa White, I would like to inquire about a stay.\nGuest name: "+$("gn").value.trim()+"\nCheck-in: "+q.i+"\nCheck-out: "+q.o+" ("+q.n+" night"+(q.n>1?"s":"")+")\nAdults: "+q.a+"\nChildren: "+q.c+(q.c?" ("+childAgesText+")":"")+"\nRoom: "+roomText+"\nMeal plan: "+q.meal+"\n"+(q.p!=null?"Total accommodation: US$ "+(Math.round(q.p*100)/100)+" (half board: US$ "+(Math.round(q.mealFee*100)/100)+")":"Please send me a quote")+"\nThank you.";
+var childAgesText=q.ages.length===1?"age "+q.ages[0]:"ages "+q.ages.join(", "),roomText=q.r+(q.view?", Pool view":""),guestNotes=$("guestNotes").value.trim();var m="Hello Casa White, I would like to inquire about a stay.\nGuest name: "+$("gn").value.trim()+"\nCheck-in: "+q.i+"\nCheck-out: "+q.o+" ("+q.n+" night"+(q.n>1?"s":"")+")\nAdults: "+q.a+"\nChildren: "+q.c+(q.c?" ("+childAgesText+")":"")+"\nRoom: "+roomText+"\nMeal plan: "+q.meal+"\n"+(guestNotes?"Notes: "+guestNotes+"\n":"")+(q.p!=null?"Total accommodation: US$ "+(Math.round(q.p*100)/100):"Please send me a quote")+"\nThank you.";
 window.open("https://wa.me/201060098432?text="+encodeURIComponent(m),"_blank")})})();
 </script>
 </body></html>
