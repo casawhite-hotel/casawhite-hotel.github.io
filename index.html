@@ -292,8 +292,8 @@ function renderDatePicker(){var box=$("datePicker"),year=calendarMonth.getUTCFul
 for(var blank=0;blank<start;blank++)out+='<span></span>';
 for(var day=1;day<=count;day++){var iso=ds(new Date(Date.UTC(year,month,day))),chosen=iso===from||iso===to,range=from&&to&&iso>from&&iso<to,disabled=(calendarPicking==="out"&&from&&iso<=from);out+='<button type="button" data-date="'+iso+'" class="'+(chosen?"selected ":"")+(range?"in-range":"")+'" '+(disabled?"disabled":"")+'>'+day+'</button>'}
 box.innerHTML=out+'</div>';
-box.querySelectorAll("[data-month]").forEach(function(b){b.addEventListener("click",function(){calendarMonth.setUTCMonth(calendarMonth.getUTCMonth()+Number(b.dataset.month));renderDatePicker()})});
-box.querySelectorAll("[data-date]").forEach(function(b){b.addEventListener("click",function(){var iso=b.dataset.date;if(calendarPicking==="in"){ $("bi").value=displayDate(iso);calendarPicking="out";calendarMonth=new Date(iso+"T00:00:00Z");renderDatePicker();calc()}else{$("bo").value=displayDate(iso);calendarPicking="in";calendarOpen=false;box.hidden=true;calc()}})})}
+box.querySelectorAll("[data-month]").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();calendarMonth.setUTCMonth(calendarMonth.getUTCMonth()+Number(b.dataset.month));renderDatePicker()})});
+box.querySelectorAll("[data-date]").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();var iso=b.dataset.date;if(calendarPicking==="in"){ $("bi").value=displayDate(iso);calendarPicking="out";calendarMonth=new Date(iso+"T00:00:00Z");renderDatePicker();calc()}else{$("bo").value=displayDate(iso);calendarPicking="in";calendarOpen=false;box.hidden=true;calc()}})})}
 function openDatePicker(which){var box=$("datePicker"),from=parseDisplayDate($("bi").value),to=parseDisplayDate($("bo").value),iso=parseDisplayDate($(which).value)||from||"2027-01-01";calendarPicking=from&&!to?"out":"in";calendarMonth=new Date(iso+"T00:00:00Z");calendarOpen=true;renderDatePicker();box.hidden=false}
 
 function childAges(){return Array.from(document.querySelectorAll(".child-age"),function(x){return x.value===""?null:+x.value})}
